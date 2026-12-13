@@ -1,7 +1,7 @@
 name: Primeiro workflow Linuxtips
 
 on:
-  workflow-dispatch
+  workflow_dispatch
 
 jobs:
   giropops:
