@@ -1,9 +1,7 @@
 name: Primeiro workflow Linuxtips
 
 on:
-  push:
-    branches:
-      - main
+  workflow-dispatch
 
 jobs:
   giropops:
@@ -13,4 +11,10 @@ jobs:
         run: cat /etc/os-release
 
       - name: Exibir uma mensagem
-        run: echo "Estou fazendo o curso de github actions da Linuxtips"
+        run: echo "Estou fazendo o curso de github actions da Linuxtips" > mensagem.txt
+
+      - name: Qualquer outra coisa
+        run: ls -lha
+
+      - name: Le conteudo do arquivo
+        run: cat mensagem.txt
