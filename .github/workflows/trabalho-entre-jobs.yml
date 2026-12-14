@@ -1,0 +1,57 @@
+name: Observando arquivos compartilhados entre jobs
+
+on:
+  push:
+    branches:
+      - main
+
+
+jobs:
+  job_1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confere versao do ubuntu
+        run: cat /etc/os-release
+
+      - name: Exibir uma mensagem
+        run: echo "Estou fazendo o curso de github actions da Linuxtips" > ${{github.workspace}}/mensagem.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          # Name of the artifact to upload.
+          # Optional. Default is 'artifact'
+          name: artifact-upload
+
+          # A file, directory or wildcard pattern that describes what to upload
+          # Required.
+          path: ${{github.workspace}}/mensagem.txt
+
+  job_2:
+    runs-on: ubuntu-latest
+    needs: job_1
+    steps:
+      - name: Verifica o diretorio
+        run: ls -lha
+
+      - uses: actions/download-artifact@v8
+        with:
+          # Name of the artifact to download.
+          # If unspecified, all artifacts for the run are downloaded.
+          # Optional.
+          name: artifact-upload
+
+          # Destination path. Supports basic tilde expansion.
+          # Optional. Default is $GITHUB_WORKSPACE
+          path: artifact
+
+      - name: Verifica o diretorio
+        run: ls -lha
+
+      - name: Move o arquivo para raiz
+        run: mv artifact/mensagem.txt . && rm -rf ./artifact
+
+      - name: Verifica o diretorio
+        run: ls -lha
+
+      - name: Le conteudo do arquivo
+        run: cat mensagem.txt
